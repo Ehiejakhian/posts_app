@@ -119,7 +119,7 @@ function AppLayout() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/posts_app">
       <AppLayout />
     </BrowserRouter>
   );
