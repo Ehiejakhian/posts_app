@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS users(
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   username TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
-  password_hash TEXT NOT NULL,
+  password_hash TEXT,--TEXT NOT NULL
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -14,7 +14,7 @@ INSERT INTO users (
   'Justus', 'justusejakhian@gmail.com'
 ), (
   'Euodia', 'euodiaejakhian@gmail.com'
-);
+) ON CONFLICT (email) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS posts (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
