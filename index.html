@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f3f1" />
+    <link rel="shortcut icon" href="favicon/favicon.ico" type="image/x-icon">
+    <meta name="description" content="A quieter kind of social. Read slowly, write honestly, stay awhile." />
+    <title>Mono Journal — Good thoughts, in good company</title>
+
+    <script>
+      (function (l) {
+        if (l.search[1] === "/") {
+          const decoded = l.search
+            .slice(1)
+            .split("&")
+            .map((s) => s.replace(/~and~/g, "&"))
+            .join("&");
+
+          window.history.replaceState(
+            null,
+            "",
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/posts_app/assets/index-BBLMfzMy.js"></script>
+    <link rel="stylesheet" crossorigin href="/posts_app/assets/index-DhALTlzl.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

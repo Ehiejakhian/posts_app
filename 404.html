@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting...</title>
+    <script>
+      const segment = 1;
+      const l = window.location;
+
+      const repo = l.pathname.split("/")[segment];
+
+      const redirect =
+        l.protocol +
+        "//" +
+        l.host +
+        "/" +
+        repo +
+        "/?/" +
+        l.pathname.slice(1).split("/").slice(1).join("/") +
+        l.search.replace(/&/g, "~and~") +
+        l.hash;
+
+      l.replace(redirect);
+    </script>
+  </head>
+  <body></body>
+</html>
