@@ -1,0 +1,35 @@
+users
+Authentication
+- id (UUID, primary key)
+- username
+- email (unique)
+- password_hash
+- created_at
+  
+  posts
+  Journal entries
+- id (UUID, primary key)
+- user_id (foreign key → users)
+- title
+- excerpt
+- body
+- category
+- created_at
+- updated_at
+  
+  post_likes
+  Likes
+- id
+- post_id (foreign key → posts)
+- user_id (foreign key → users)
+- created_at
+A unique constraint on post_id and user_id prevents one user from liking a post multiple times.
+
+comments
+Threaded discussions
+- id
+- post_id (foreign key → posts)
+- user_id (foreign key → users)
+- parent_comment_id (self-referencing foreign key, nullable)
+- body
+- created_at

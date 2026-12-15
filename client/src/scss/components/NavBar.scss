@@ -1,0 +1,217 @@
+@use "../util/mixins" as mix;
+
+.sidebar-label,
+.section-index,
+.eyebrow,
+.topbar-kicker,
+.category-label,
+.form-label > span,
+.results-caption,
+.rail-card-header,
+.rail-footer,
+.paper-top,
+.paper-bottom,
+.art-index,
+.art-side-note,
+.form-topline,
+.draft-status,
+.aside-tip > span {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.sidebar {
+  @include mix.df(normal, normal, column);
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  width: 248px;
+  padding: 28px 20px 18px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.brand {
+  @include mix.df(normal, center, row, 11px);
+  width: fit-content;
+  margin: 0 0 58px 3px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  background: var(--ink);
+  color: var(--inv-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.05em;
+
+  span {
+    font-weight: 400;
+  }
+}
+
+.side-nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.nav-link {
+  @include mix.df(normal, center, row, 12px);
+  min-height: 43px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: background .18s ease, color .18s ease;
+
+  &:hover,
+  &.active {
+    background: var(--nav-hover-bg);
+    color: var(--ink);
+  }
+
+  &.active {
+    font-weight: 700;
+  }
+}
+
+.nav-count {
+  margin-left: auto;
+  color: var(--text-subtle);
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.sidebar-note {
+  margin-top: 45px;
+  padding: 16px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+
+  .sidebar-note-mark {
+    color: var(--text-faint);
+    font: 11px "Courier New", monospace;
+    letter-spacing: .08em;
+  }
+
+  p {
+    max-width: 150px;
+    margin: 13px 0 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  a {
+    @include mix.df(space-between, center);
+    padding-top: 11px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.sidebar-bottom {
+  display: grid;
+  gap: 15px;
+  margin-top: auto;
+}
+
+.profile-row {
+  @include mix.df(normal, center, row, 10px);
+  min-height: 55px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-avatar {
+  width: 31px;
+  height: 31px;
+  background: var(--ink);
+  color: var(--inv-text);
+}
+
+.profile-copy {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+
+  strong {
+    font-weight: 700;
+  }
+
+  small {
+    color: var(--text-subtle);
+    font-size: 12px;
+  }
+}
+
+.profile-menu {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+.sidebar {
+    width: 220px;
+  }
+}
+
+@media (max-width: 900px) {
+.sidebar {
+    width: 205px;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+.sidebar {
+    display: none;
+  }
+
+.mobile-nav {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    @include mix.df(space-around, stretch);
+    height: 64px;
+    border-top: 1px solid var(--line);
+    background: var(--header-bg);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+.mobile-nav-link {
+    @include mix.df(center, center, column, 4px);
+    min-width: 70px;
+    color: var(--muted);
+    font-size: 12px;
+
+    &.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+}
+
+.sidebar-label {
+  padding: 0 10px;
+  color: var(--text-faint);
+}

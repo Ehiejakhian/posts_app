@@ -1,0 +1,11 @@
+@use "./util/global";
+@use "./util/shared";
+@use "./app";
+@use "./components/Header";
+@use "./components/NavBar";
+@use "./components/PostCard";
+@use "./components/Loading";
+@use "./pages/Home";
+@use "./pages/Posts";
+@use "./pages/PostDetail";
+@use "./pages/CreatePost";

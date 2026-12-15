@@ -1,0 +1,44 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.main-content {
+  min-height: 100vh;
+  margin-left: 248px;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 38px clamp(24px, 4vw, 58px) 70px;
+}
+
+@media (max-width: 1100px) {
+.main-content {
+    margin-left: 220px;
+  }
+}
+
+@media (max-width: 900px) {
+.main-content {
+    margin-left: 205px;
+  }
+}
+
+@media (max-width: 700px) {
+.main-content {
+    margin-left: 0;
+  }
+
+.page-content {
+    padding: 22px 18px 100px;
+  }
+}
+
+@media (max-width: 440px) {
+.page-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+}

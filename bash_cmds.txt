@@ -1,0 +1,11 @@
+
+# client
+npm create vite@latest
+npm i react-bootstrap bootstrap lucide-react sass
+
+# server
+npm init -y
+npm i -D typescript tsx @types/node
+npx tsc --init
+npm i pg
+npm i -D @types/pg

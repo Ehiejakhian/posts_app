@@ -1,0 +1,153 @@
+@use "../util/mixins" as mix;
+
+.posts-list .post-card {
+  padding: 22px 24px 18px;
+}
+
+.page-intro {
+  @include mix.df(space-between, center, row, 28px);
+  min-height: 245px;
+  padding: 26px 0 34px;
+  border-bottom: 1px solid var(--line-strong);
+
+  h1 {
+    margin: 15px 0 11px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 67px);
+    font-weight: 400;
+    letter-spacing: -.07em;
+    line-height: .95;
+  }
+
+  p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+.intro-stamp {
+  @include mix.df(center, center, column, 7px);
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  color: var(--text-secondary);
+  text-align: center;
+  transform: rotate(4deg);
+
+  > span {
+    font: 10px/1.35 "Courier New", monospace;
+    letter-spacing: .1em;
+  }
+
+  .stamp-number {
+    color: var(--text-faint);
+    font-size: 10px;
+  }
+}
+
+.posts-toolbar {
+  @include mix.df(space-between, center, row, 15px);
+  margin: 21px 0 17px;
+}
+
+.category-tabs {
+  @include mix.df(normal, center, row, 4px);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.category-tab {
+  min-height: 33px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  &.active {
+    border-color: var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+  }
+}
+
+.sort-button {
+  @include mix.df(normal, center, row, 7px);
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+
+  &:hover,
+  &.selected {
+    border-color: var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+  }
+}
+
+.results-caption {
+  @include mix.df(space-between, normal);
+  margin: 0 0 10px;
+  color: var(--text-subtle);
+  font-size: 10px;
+}
+
+.posts-empty {
+  min-height: 280px;
+}
+
+@media (max-width: 700px) {
+.page-intro {
+    min-height: 220px;
+
+    h1 {
+      font-size: clamp(42px, 11vw, 60px);
+    }
+  }
+
+.intro-stamp {
+    width: 82px;
+    height: 82px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    > span {
+      font-size: 6px;
+    }
+  }
+}
+
+@media (max-width: 440px) {
+.posts-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+.sort-button {
+    padding-left: 0;
+  }
+
+.intro-stamp {
+    display: none;
+  }
+}

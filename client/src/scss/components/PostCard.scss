@@ -1,0 +1,133 @@
+@use "../util/mixins" as mix;
+
+.post-card {
+  padding: 20px 21px 17px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color .16s ease, transform .16s ease;
+
+  &:hover {
+    border-color: var(--line-strong);
+  }
+
+  &:target {
+    border-color: var(--ink);
+  }
+}
+
+.post-card-topline,
+.post-card-footer,
+.post-card-title,
+.author-block,
+.post-actions {
+  @include mix.df(normal, center);
+}
+
+.post-card-topline {
+  @include mix.df(space-between, center, row, 12px);
+}
+
+.post-time {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.post-card-title {
+  @include mix.df(space-between, center, row, 12px);
+  margin-top: 11px;
+
+  h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 2vw, 22px);
+    font-weight: 400;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+  }
+
+  svg {
+    flex: 0 0 auto;
+    color: var(--text-subtle);
+    transition: color .16s ease, transform .16s ease;
+  }
+
+  &:hover svg {
+    color: var(--ink);
+    transform: translate(2px, -2px);
+  }
+}
+
+.post-excerpt {
+  max-width: 620px;
+  margin: 9px 0 17px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.post-card-footer {
+  @include mix.df(space-between, center, row, 12px);
+  min-height: 30px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.author-block {
+  @include mix.df(normal, center, row, 8px);
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.footer-dot {
+  color: var(--text-dim);
+}
+
+.read-time {
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.post-actions {
+  @include mix.df(normal, center, row, 13px);
+}
+
+.icon-action {
+  @include mix.df(normal, center, row, 5px);
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+
+  &:hover,
+  &.is-liked {
+    color: var(--ink);
+  }
+
+  &.is-liked svg {
+    fill: var(--ink);
+  }
+}
+
+.comment-action {
+  padding: 4px;
+}
+
+@media (max-width: 700px) {
+.post-card,
+  .posts-list .post-card {
+    padding: 17px 15px 14px;
+  }
+}
+
+@media (max-width: 440px) {
+.author-block {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+.post-actions {
+    gap: 8px;
+  }
+}
