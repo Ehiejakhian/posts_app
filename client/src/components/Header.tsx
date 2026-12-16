@@ -18,7 +18,10 @@ function Header({
 }: HeaderProps) {
   return (
     <header className="topbar">
-      <Link className="mobile-brand" to="/">mono<span>journal</span></Link>
+      <Link className="mobile-brand" to="/" aria-label="Mono Journal home">
+        <span className="brand-mark" aria-hidden="true">M.</span>
+        <span className="brand-name">mono<span>journal</span></span>
+      </Link>
       <div className="topbar-context">
         <span className="topbar-kicker">MONO / JOURNAL</span>
         <span className="topbar-divider">/</span>
