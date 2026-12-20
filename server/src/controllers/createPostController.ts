@@ -62,8 +62,6 @@ export const handleCreateNewPost = async (req: IncomingMessage, res: ServerRespo
       return;
     }
 
-    console.log(createdPost);
-
     res.setHeader("Location", `/api/posts${createdPost.id}`);
     sendResponse(res, 201, "application/json", {
       message: "Post created sucessfully!",

@@ -1,0 +1,76 @@
+users
+Authentication
+- id (UUID, primary key)
+- username
+- email (unique)
+- password_hash
+- created_at
+  
+  posts
+  Journal entries
+- id (UUID, primary key)
+- user_id (foreign key → users)
+- title
+- excerpt
+- body
+- category
+- created_at
+- updated_at
+  
+  post_likes
+  Likes
+- id
+- post_id (foreign key → posts)
+- user_id (foreign key → users)
+- created_at
+A unique constraint on post_id and user_id prevents one user from liking a post multiple times.
+
+comments
+Threaded discussions
+- id
+- post_id (foreign key → posts)
+- user_id (foreign key → users)
+- parent_comment_id (self-referencing foreign key, nullable)
+- body
+- created_at
+
+
+Think of it this way:
+
+| Table        | What it remembers |
+| ------------ | ----------------- |
+| `users`      | Who people are    |
+| `posts`      | What people write |
+| `post_likes` | Who likes what    |
+
+This is one of the fundamental ideas behind relational databases: separating different types of information and connecting them through relationships.
+
+
+```text
+backend/
+├── src/
+│   ├── config/        # Environment variables, DB connections, app settings [0.6.5, 0.6.6, 0.6.8]
+│   ├── routes/        # API endpoints and route definitions [0.6.3, 0.6.4, 0.6.6]
+│   ├── controllers/   # HTTP request/response handling [0.6.3, 0.6.6, 0.6.8]
+│   ├── services/      # Core business logic and third-party integrations [0.6.3, 0.6.6, 0.6.8]
+│   ├── models/        # Database schemas and ORM/ODM definitions [0.6.3, 0.6.6, 0.6.8]
+│   ├── middlewares/   # Auth checks, validation, logging, error handlers [0.6.4, 0.6.6, 0.6.8]
+│   ├── utils/         # Reusable helpers (hashing, formatting, token helpers) [0.6.3, 0.6.6, 0.6.8]
+│   └── app.js         # App setup / entry point [0.6.3, 0.6.9]
+├── tests/             # Unit and integration tests [0.6.3, 0.6.5]
+├── .env               # Secret keys and local environment values [0.6.1, 0.6.7, 0.6.9]
+├── .gitignore         # Ignored files (node_modules, .env) [0.6.3, 0.6.7, 0.6.8]
+└── package.json       # Dependencies and scripts [0.6.1, 0.6.3, 0.6.7]
+```
+
+## Auth Plans
+
+Authentication is where MonoJournal starts feeling like a real application.
+
+Here's what we'll build:
+1. **User registration** – create accounts.
+2. Password hashing – securely store passwords instead of plain text.
+3. Login – verify user credentials.
+4. Authentication tokens – identify logged-in users across requests.
+5. Authentication middleware – protect routes that require login.
+6. Dynamic post authorship – posts automatically belong to whoever is logged in, not Justus! 😂
