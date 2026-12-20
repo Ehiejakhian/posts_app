@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "db:setup": "tsx database/setup.ts",
+    "db:posts": "tsx src/services/postService.ts"
   },
   "keywords": [],
   "author": "",

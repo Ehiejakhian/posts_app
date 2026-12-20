@@ -5,8 +5,7 @@ export default async function test_db_connection() {
   try {
     let response = await pool.query("SELECT now()");
 
-    // I believe I need to check a response.certainMethod here
-    console.log(`QUERY SUCESSFUL: ${response}`);
+    console.log(`QUERY SUCESSFUL: ${response.rows[0]}`);
   } catch (err) {
     console.error("ERROR SUBMITING QUERY: ", err);
   }

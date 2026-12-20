@@ -1,20 +1,18 @@
 
-CREATE TABLE IF NOT EXISTS users(
+
+CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   username TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
-  password_hash TEXT,--TEXT NOT NULL
+  password_hash TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-INSERT INTO users (
-  username,
-  email
-) values (
-  'Justus', 'justusejakhian@gmail.com'
-), (
-  'Euodia', 'euodiaejakhian@gmail.com'
-) ON CONFLICT (email) DO NOTHING;
+INSERT INTO users (username, email)
+VALUES
+  ('Justus', 'justusejakhian@gmail.com'),
+  ('Euodia', 'euodiaejakhian@gmail.com')
+ON CONFLICT (email) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS posts (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -25,4 +23,13 @@ CREATE TABLE IF NOT EXISTS posts (
   body TEXT NOT NULL,
   category TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
-)
+);
+
+
+CREATE TABLE IF NOT EXISTS post_likes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  post_id UUID REFERENCES posts(id) ON DELETE CASCADE,
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE (post_id, user_id)
+);
