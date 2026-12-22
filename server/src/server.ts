@@ -2,10 +2,10 @@
 import "dotenv/config";
 import http from "node:http";
 import test_db_connection from "./config/test_db.js";
-import { postRoutes } from "./routes/postRoutes.js";
+import { apiRoutes } from "./routes/apiRoutes.js";
 
-const server = http.createServer(async (req, res) => {
-  postRoutes(req, res);
+const server = http.createServer((req, res) => {
+  apiRoutes(req, res);
 });
 
 async function startServer() {
