@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { readRequestBody } from "../util/readRequestBody.js";
 import { sendResponse } from "../util/sendResponse.js";
 import { loginUser } from "../services/loginUserService.js";
+import { generateToken } from "../auth/generateToken.js";
 
 
 export const handleUserLogin = async (req: IncomingMessage, res: ServerResponse) => {
@@ -49,10 +50,14 @@ export const handleUserLogin = async (req: IncomingMessage, res: ServerResponse)
       return;
     }
 
+    // Generate an authentication token for the logged-in user
+    const token = generateToken(authenticatedUser.id);
+
     // Send the newly created user's details
     sendResponse(res, 200, "application/json", {
       message: "User login Successful",
       user: authenticatedUser,
+      token,
     });
     
   } catch (err) {

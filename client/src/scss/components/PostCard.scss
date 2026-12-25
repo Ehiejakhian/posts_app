@@ -15,6 +15,15 @@
   }
 }
 
+.post-card-image {
+  margin-bottom: 8px;
+  img {
+    width: 100%;
+    display: block;
+    filter: grayscale(1)
+  }
+}
+
 .post-card-topline,
 .post-card-footer,
 .post-card-title,

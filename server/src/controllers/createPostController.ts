@@ -4,7 +4,7 @@ import { readRequestBody } from "../util/readRequestBody.js";
 import { sendResponse } from "../util/sendResponse.js";
 import { createPost } from "../services/createPostService.js";
 
-export const handleCreateNewPost = async (req: IncomingMessage, res: ServerResponse) => {
+export const handleCreateNewPost = async (req: IncomingMessage, res: ServerResponse, userId: string) => {
   try {
     // Gather the request packets
     const completeBody = await readRequestBody(req);
@@ -48,6 +48,7 @@ export const handleCreateNewPost = async (req: IncomingMessage, res: ServerRespo
     }
 
     const createdPost = await createPost({
+      userId,
       title: title.trim(),
       // is excerpt a string but of type unknown, use the trim() method to convert and clean it. or else set to a database accepted type, null
       excerpt: typeof excerpt === "string" ? excerpt.trim() || null: null,

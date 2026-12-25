@@ -1,6 +1,7 @@
 import { ArrowUpRight, Heart, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Post } from "../types";
+import PostCardTemplateImage from "../assets/post-card-image.jpg";
 
 type PostCardProps = {
   post: Post;
@@ -10,6 +11,9 @@ type PostCardProps = {
 function PostCard({ post, onLike }: PostCardProps) {
   return (
     <article className="post-card" id={post.id}>
+      <div className="post-card-image">
+        <img src={PostCardTemplateImage} alt="Post card Img"/>
+      </div>
       <div className="post-card-topline">
         <span className="category-label">{post.category}</span>
         <span className="post-time">{post.time}</span>

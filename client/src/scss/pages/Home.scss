@@ -198,6 +198,11 @@
   color: var(--fixed-art-paper-text);
   transform: rotate(-3deg);
   box-shadow: 12px 14px 0 var(--fixed-art-shadow);
+
+  @media (max-width: 500px) {
+    min-height: auto;
+    margin: 46px 0;
+  }
 }
 
 .paper-top,

@@ -3,6 +3,7 @@
 import pool from "../config/db_pool.js";
 
 type CreatePostProps = {
+  userId: string,
   title: string;
   excerpt: string | null;
   body: string;
@@ -14,8 +15,8 @@ export const createPost = async (postData: CreatePostProps) => {
     // Check if user exists
     const userResult = await pool.query(`
       SELECT id, username FROM users
-      WHERE email = $1;
-    `, ["justusejakhian@gmail.com"]);
+      WHERE id = $1;
+    `, [postData.userId]);
 
     const author = userResult.rows[0];
 
